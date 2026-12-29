@@ -1,173 +1,174 @@
 # Shared Product Specs
 
-Демонстраційний плагін для WooCommerce і два невеликі магазини до нього. Український і американський магазини беруть характеристики товарів з одного JSON-каталогу. Ціни, назви, акції та переклади в кожного магазину свої.
+A demo WooCommerce plugin and two small shops that use it. A Ukrainian and an American shop take product specs from one JSON catalog. Prices, names, sales and translations belong to each shop.
 
-Приклад, газовий гриль `GRILL-100`:
+Example, the `GRILL-100` gas grill:
 
 | | shop-ua | shop-us |
 |---|---|---|
-| Мова | українська | англійська |
-| Ціна | 54 990,00 ₴ | $1,299.00 |
-| Кількість решіток | 3 | 3 |
-| Обʼєм | 60 л | 2.1 cu ft |
-| Потужність | 12 кВт | 40,900 BTU/h |
-| Максимальна температура | 300 °C | 572 °F |
+| Language | Ukrainian | English |
+| Price | 54 990,00 ₴ | $1,299.00 |
+| Number of grates | 3 | 3 |
+| Volume | 60 л | 2.1 cu ft |
+| Power | 12 кВт | 40,900 BTU/h |
+| Maximum temperature | 300 °C | 572 °F |
 
-Якщо змінити кількість решіток у `catalog/products.json`, вона оновиться на обох сайтах, а ціни й переклади залишаться без змін. Локально це видно одразу, а з каталогом за URL — приблизно за 10 хвилин після push.
+If you change the number of grates in `catalog/products.json`, it is updated on both sites, while prices and translations stay the same. Locally the change is visible at once; with a catalog loaded from a URL it takes about 10 minutes after a push.
 
-У кожному магазині 21 товар: 5 грилів, 6 запчастин і 10 аксесуарів. Усі товари вигадані.
+Each shop has 21 products: 5 grills, 6 parts and 10 accessories. All products are fictional.
 
-## Як це працює
+## How it works
 
-1. Плагін бере SKU товару й шукає його в JSON. ID не підходить, бо в кожного сайту він може бути іншим.
-2. Шлях до JSON задає константа `SHARED_SPECS_CATALOG_PATH` у `wp-config.php`.
-3. Блок виводиться через хук `woocommerce_single_product_summary` з пріоритетом 25: між коротким описом і кнопкою кошика.
-4. Числа в JSON лише метричні. Якщо в налаштуваннях WooCommerce одиниця розмірів `in`, плагін перераховує їх в американські одиниці.
-5. Характеристики кешуються через Transient API. Кеш оновлюється, коли змінюється час або розмір файлу.
-6. Якщо файлу немає, JSON пошкоджений або SKU невідомий, сторінка працює без блоку. Причина записується в журнал WooCommerce, джерело `shared-product-specs`.
-7. Товар може мати лише частину характеристик або не мати жодної: вугільний гриль не має потужності, а чохол записано в каталозі як `{}`. Тоді блок показує наявні рядки або не виводиться, і це не помилка. Помилка — коли SKU в каталозі немає зовсім.
+1. The plugin takes the product SKU and looks it up in the JSON file. The product ID is not suitable, because it may differ between sites.
+2. The path to the JSON file is set by the `SHARED_SPECS_CATALOG_PATH` constant in `wp-config.php`.
+3. The block is printed on the `woocommerce_single_product_summary` hook with priority 25: between the short description and the cart button.
+4. Numbers in the JSON file are metric only. If the dimensions unit in the WooCommerce settings is `in`, the plugin converts them to US units.
+5. Specs are cached with the Transients API. The cache is refreshed when the modification time or the size of the file changes.
+6. If the file is missing, the JSON is broken or the SKU is unknown, the page works without the block. The reason is written to the WooCommerce log, source `shared-product-specs`.
+7. A product may have only some of the specs or none at all: a charcoal grill has no power, and a cover is listed in the catalog as `{}`. The block then shows the rows it has or is not printed, and this is not an error. It is an error when the SKU is not in the catalog at all.
 
-### Каталог за адресою URL
+### Catalog from a URL
 
-Магазини на різних серверах не можуть читати один файл на диску, але можуть завантажувати його з однієї адреси, наприклад із GitHub:
+Shops on different servers cannot read the same file on a disk, but they can download it from the same address, for example from GitHub:
 
 ```bash
-studio wp --path <сайт> config set SHARED_SPECS_CATALOG_URL https://raw.githubusercontent.com/romansh/woo/main/catalog/products.json --type=constant
+studio wp --path <site> config set SHARED_SPECS_CATALOG_URL https://raw.githubusercontent.com/romansh/woo/main/catalog/products.json --type=constant
 ```
 
-- Якщо константу задано, плагін використовує URL, а не `SHARED_SPECS_CATALOG_PATH`.
-- Раз на 5 хвилин плагін завантажує файл у `wp-content/uploads` і далі читає цю копію так само, як звичайний файл.
-- Якщо сервер недоступний або відповідь не є JSON, лишається остання вдала копія, а причина записується в журнал.
-- Файл має відкриватися без входу, тобто репозиторій має бути публічним.
+- If this constant is set, the plugin uses the URL instead of `SHARED_SPECS_CATALOG_PATH`.
+- Every 5 minutes the plugin downloads the file to `wp-content/uploads` and then reads this copy like a regular file.
+- If the server is down or the answer is not JSON, the last good copy stays in place and the reason is written to the log.
+- The file must be available without signing in, so the repository has to be public.
 
-### Публікація через WordPress Studio
+### Publishing with WordPress Studio
 
 ```bash
 studio auth login
-studio preview create --path <сайт>          # посилання діє 30 днів
-studio preview update <host> --path <сайт>   # оновлює сайт і продовжує термін
+studio preview create --path <site>          # the link works for 30 days
+studio preview update <host> --path <site>   # updates the site and extends the period
 ```
 
-- Превʼю на WordPress.com не бере з локального сайту ні `wp-config.php`, ні mu-plugins. Тому адресу каталогу для нього задає окремий плагін `shared-specs-online`. На локальному сайті він нічого не змінює.
-- Відкривати превʼю треба за повним посиланням із `?share=...`. Без ключа WordPress.com показує заглушку.
-- `setup.sh` додає `.deployignore`, щоб журнали з локальними шляхами не потрапляли в інтернет.
+- A WordPress.com preview takes neither `wp-config.php` nor mu-plugins from the local site. That is why a separate plugin, `shared-specs-online`, sets the catalog address for it. It changes nothing on the local site.
+- Open the preview with the full link, including `?share=...`. Without the key only the homepage is available; the catalog, products and cart show a "coming soon" page.
+- `setup.sh` adds a `.deployignore` file, so that logs with local paths are not published.
 
-### Опція «планшет замість кнопок»
+### The "tablet instead of buttons" option
 
-- Чи існує модель із планшетом, визначає спільний каталог: поле `"tablet": true` у `catalog/products.json`. Це властивість товару, тому вона однакова для обох магазинів.
-- Доплату задає кожен магазин у метаполі товару `shared_specs_tablet_price`: 6 000 ₴ і $150. Опція зʼявляється, коли є і позначка в каталозі, і ціна в магазині.
-- Якщо позначку прибрати або каталог недоступний, опція не пропонується, а запит із нею додає звичайний гриль.
-- Браузер надсилає лише факт вибору. Ціну рахує сервер у хуку `woocommerce_before_calculate_totals`.
-- JavaScript тільки оновлює рядок «Разом» на сторінці товару: ціна з опцією × кількість. Основна ціна вгорі не змінюється.
-- Коли обрано планшет, галерея показує друге фото, інакше перше. У кошику фото теж відповідає вибору.
-- Вибір видно в кошику, і він зберігається в замовленні.
+- The shared catalog tells whether the model exists with a tablet: the `"tablet": true` field in `catalog/products.json`. It is a property of the product, so it is the same for both shops.
+- Each shop sets the extra price in the `shared_specs_tablet_price` product meta: 6 000 ₴ and $150. The option appears when there is both a flag in the catalog and a price in the shop.
+- If the flag is removed or the catalog is not available, the option is not offered, and a request that asks for it adds a regular grill.
+- The browser only sends the fact of the choice. The server calculates the price on the `woocommerce_before_calculate_totals` hook.
+- JavaScript only updates the "Total" line on the product page: the price with the option × quantity. The main price at the top does not change.
+- When the tablet is selected, the gallery shows the second photo, otherwise the first one. The photo in the cart also matches the choice.
+- The choice is shown in the cart and saved in the order.
 
-### Дані магазинів
+### Shop data
 
-- `scripts/shop-ua.json` і `scripts/shop-us.json` описують один магазин кожен: категорії, назви й описи товарів, ціни, акції, дати надходження.
-- `scripts/fill-shop.php` створює або оновлює все це через API WordPress і WooCommerce. Товар він шукає за SKU, категорію за slug.
-- Спільні для магазинів лише SKU, характеристики та позначка `tablet` у `catalog/products.json`. Цін і назв там немає.
+- `scripts/shop-ua.json` and `scripts/shop-us.json` describe one shop each: categories, product names and descriptions, prices, sales, arrival dates.
+- `scripts/fill-shop.php` creates or updates all of this through the WordPress and WooCommerce APIs. It finds a product by SKU and a category by slug.
+- The shops share only SKUs, specs and the `tablet` flag in `catalog/products.json`. There are no prices or names in it.
 
-### Тема та головна сторінка
+### Theme and homepage
 
-- `theme/demo-shop` — дочірня тема Storefront. Хуки сторінки товару, на яких тримається плагін, лишаються стандартними.
-- Кольори задає фільтр `storefront_setting_default_values`: Storefront сам будує з них CSS для кнопок, посилань, шапки й підвалу. Картки товарів, банер і відступи описано в `style.css`.
-- Головна використовує шаблон Storefront «Homepage» і хук `homepage`: банер, категорії, нові надходження, акції, рекомендовані товари. Зайві секції Storefront прибрано через `remove_action`.
-- Підписи теми перекладено українською в `languages/uk.po`.
+- `theme/demo-shop` is a child theme of Storefront. The product page hooks the plugin relies on stay standard.
+- Colors are set with the `storefront_setting_default_values` filter: Storefront itself builds the CSS for buttons, links, header and footer from them. Product cards, the banner and spacing are described in `style.css`.
+- The homepage uses the Storefront "Homepage" template and the `homepage` hook: banner, categories, new arrivals, sales, featured products. Unneeded Storefront sections are removed with `remove_action`.
+- Theme texts are translated into Ukrainian in `languages/uk.po`.
 
-## Структура
+## Structure
 
 ```
-catalog/products.json                 спільний каталог характеристик
-images/                               вигадані ілюстрації товарів (SVG і PNG)
+catalog/products.json                 shared catalog of specs
+images/                               fictional product illustrations (SVG and PNG)
 plugin/shared-product-specs/
-  shared-product-specs.php            підключення файлів і хуки
-  includes/class-shared-specs-catalog.php   читання та перевірка JSON
-  includes/remote.php                 завантаження каталогу за URL
-  includes/cache.php                  кеш і запис помилок у журнал
-  includes/units.php                  перерахунок одиниць
-  includes/display.php                виведення блоку
-  includes/tablet-option.php          опція «планшет замість кнопок»
-  assets/tablet-option.js             оновлення рядка «Разом» і фото
-  assets/product.css                  стилі сторінки товару
-  languages/                          переклад uk
-plugin/shared-specs-online/           адреса каталогу для опублікованих копій
+  shared-product-specs.php            includes and hooks
+  includes/class-shared-specs-catalog.php   reads and checks the JSON file
+  includes/remote.php                 downloads the catalog from a URL
+  includes/cache.php                  cache and error log
+  includes/units.php                  unit conversion
+  includes/display.php                prints the block
+  includes/tablet-option.php          "tablet instead of buttons" option
+  assets/tablet-option.js             updates the "Total" line and the photo
+  assets/product.css                  product page styles
+  languages/                          uk translation
+plugin/shared-specs-online/           catalog address for published copies
 theme/demo-shop/
-  functions.php                       кольори, головна сторінка, підвал
-  style.css                           вигляд магазину
-  assets/                             логотип і малюнок для банера
-  languages/                          переклад uk
-scripts/setup.sh                      створює та налаштовує обидва сайти
-scripts/shop-ua.json, shop-us.json    дані магазинів: категорії й товари
-scripts/fill-shop.php                 наповнює магазин із файлу даних
-scripts/check.sh                      перевіряє головний сценарій
-scripts/check-cart.sh                 перевіряє опцію «планшет»: кошик, замовлення, каталог
-scripts/check-url.sh                  перевіряє каталог за URL
-scripts/check-order.php               тестове замовлення для check-cart.sh
+  functions.php                       colors, homepage, footer
+  style.css                           look of the shop
+  assets/                             logo and banner picture
+  languages/                          uk translation
+scripts/setup.sh                      creates and configures both sites
+scripts/shop-ua.json, shop-us.json    shop data: categories and products
+scripts/fill-shop.php                 fills a shop from its data file
+scripts/check.sh                      checks the main scenario
+scripts/check-cart.sh                 checks the tablet option: cart, order, catalog
+scripts/check-url.sh                  checks the catalog from a URL
+scripts/check-order.php               test order for check-cart.sh
 tests/                                PHPUnit
 ```
 
-## Запуск
+## Setup
 
-Потрібні Linux, WordPress Studio CLI, Node.js 22+, PHP 8.4.1+ (для PHPUnit), Composer, `jq` і `curl`. Самі сайти працюють на PHP 8.3.
+You need Linux, WordPress Studio CLI, Node.js 22+, PHP 8.4.1+ (for PHPUnit), Composer, `jq` and `curl`. The sites themselves run on PHP 8.3.
 
 ```bash
-export SITES_DIR=/шлях/до/сайтів   # типово /home/roman/php/run/studio
+export SITES_DIR=/path/to/sites   # default: /home/roman/php/run/studio
 scripts/setup.sh
 ```
 
-Скрипт створює `shop-ua` і `shop-us`, встановлює WooCommerce і Storefront, підключає плагін і тему символічними посиланнями та наповнює магазини. Його можна запускати повторно: сайти не перестворюються, товари не дублюються, а налаштування й демо-дані повертаються до значень із репозиторію. Адреси сайтів скрипт друкує наприкінці.
+The script creates `shop-ua` and `shop-us`, installs WooCommerce and Storefront, links the plugins and the theme with symlinks and fills the shops. It is safe to run again: sites are not recreated, products are not duplicated, and settings and demo data return to the values from the repository. The script prints the site addresses at the end.
 
-## Перевірка
+## Checks
 
 ```bash
 composer install
-composer test        # PHPUnit
-composer lint        # WordPress Coding Standards
-scripts/check.sh     # головний сценарій на обох сайтах
-scripts/check-cart.sh # опція «планшет»: кошик, замовлення, каталог
-scripts/check-url.sh # каталог за URL: оновлення, збій сервера, пошкоджений JSON
+composer test         # PHPUnit
+composer lint         # WordPress Coding Standards
+scripts/check.sh      # main scenario on both sites
+scripts/check-cart.sh # tablet option: cart, order, catalog
+scripts/check-url.sh  # catalog from a URL: update, server failure, broken JSON
 ```
 
-`check.sh` запамʼятовує ціну, підпис і кількість решіток, змінює число в JSON і порівнює сторінки. Початковий JSON повертається навіть після помилки або Ctrl+C.
+`check.sh` remembers the price, the label and the number of grates, changes the number in the JSON file and compares the pages. The original JSON is restored even after an error or Ctrl+C.
 
-`check-cart.sh` спершу перевіряє ціну в кошику та вибір у замовленні, потім вимикає опцію в JSON і перевіряє, що обидва магазини перестали її пропонувати. JSON повертається так само.
+`check-cart.sh` first checks the price and the photo in the cart and the choice in the order, then switches the option off in the JSON file and checks that both shops stopped offering it. The JSON is restored in the same way.
 
-## Що перевірено
+## What has been verified
 
-29 грудня 2026 року, WordPress 7.2, WooCommerce 11.4.2, Storefront 4.6.2, WordPress Studio CLI 2.7.1:
+December 29, 2026, WordPress 7.2, WooCommerce 11.4.2, Storefront 4.6.2, WordPress Studio CLI 2.7.1:
 
-- `setup.sh`: створення обох сайтів з нуля і повторний запуск на готових сайтах;
-- `check.sh` на обох сайтах;
-- 19 тестів PHPUnit для каталогу та перерахунку одиниць;
-- код плагіна й теми за стандартом `WordPress`, без зауважень;
-- відсутній файл, пошкоджений JSON, невідомий SKU, нечислове значення і позначка `tablet`, яка не є `true` чи `false`: сторінка відкривається без блоку й без опції, причина є в журналі; товар без характеристик у журнал не потрапляє;
-- `check-cart.sh` на обох сайтах: ціна з планшетом і без нього, підроблена ціна з браузера, вибір у замовленні, вимкнення опції в каталозі;
-- обидва магазини як превʼю на WordPress.com із каталогом із GitHub: характеристики, опція «планшет», ціна в кошику;
-- `check-url.sh` на обох сайтах із локальним вебсервером замість GitHub; скрипт справді падає, якщо пошкоджена відповідь замінює добру копію;
-- оновлення рядка «Разом» в Chrome (ще на WooCommerce 11.4.1), зокрема для кількох штук, і перемикання фото;
-- головну, каталог, категорію й сторінки товарів переглянуто в Chrome (теж на 11.4.1) на ширині 1100 і 390 px, кошик та оформлення замовлення на ширині 1100 px; помилок у консолі немає;
-- `check.sh` справді падає, якщо зламати скидання кешу, прибрати блок або привʼязати ціну чи підпис до каталогу;
-- `check-cart.sh` справді падає, якщо плагін ігнорує позначку `tablet` у каталозі або не зберігає вибір у замовленні.
+- `setup.sh`: creating both sites from scratch and running it again on existing sites;
+- `check.sh` on both sites;
+- 19 PHPUnit tests for the catalog and unit conversion;
+- plugin and theme code against the `WordPress` standard, no remarks;
+- a missing file, broken JSON, an unknown SKU, a value that is not a number and a `tablet` flag that is not `true` or `false`: the page opens without the block and the option, the reason is in the log; a product without specs does not get into the log;
+- `check-cart.sh` on both sites: price with and without the tablet, a forged price from the browser, the photo in the cart, the choice in the order, switching the option off in the catalog;
+- both shops as WordPress.com previews with the catalog from GitHub: specs, the tablet option, price and photo in the cart. Updating the previews by changing the catalog on GitHub has not been tested;
+- `check-url.sh` on both sites with a local web server instead of GitHub; the script does fail if a broken answer replaces the good copy;
+- the "Total" line in Chrome (on WooCommerce 11.4.1), including several items, and photo switching;
+- the homepage, catalog, category and product pages were viewed in Chrome (also on 11.4.1) at 1100 and 390 px; no errors in the console;
+- the width of the cart and checkout was measured in Chrome at 1920, 1568, 1100 and 390 px;
+- `check.sh` does fail if the cache reset is broken, the block is removed, or the price or the label is tied to the catalog;
+- `check-cart.sh` does fail if the plugin ignores the `tablet` flag in the catalog, does not save the choice in the order or does not change the photo in the cart.
 
-## Обмеження
+## Limitations
 
-- Це демонстрація на локальних сайтах із SQLite. На MySQL і на робочому сервері плагін не перевірявся.
-- Перевірено лише простий товар і класичну тему Storefront. У блокових темах блок може не зʼявитися.
-- Кеш не помітить зміну, якщо розмір файлу той самий, а час зміни збігається з точністю до секунди.
-- Помилка записується в журнал під час кожного перегляду сторінки, тому на відвідуваному сайті журнал швидко зростатиме. Для товару з доплатою за планшет записів два: каталог читають і блок характеристик, і опція.
-- Каталог за URL оновлюється не одразу: до 5 хвилин чекає плагін і ще кілька хвилин файл може кешувати GitHub. Завантаження відбувається під час перегляду сторінки, тому раз на 5 хвилин один відвідувач може чекати до 5 секунд.
-- На такому малому каталозі кеш майже не дає виграшу, він показує підхід.
-- Тему переглянуто лише в Chrome на двох ширинах екрана. Автоматичних тестів для теми й наповнення немає.
-- `fill-shop.php` не видаляє товари, яких немає у файлі даних, і щоразу створює меню заново.
-- Тестове замовлення створюється через API WooCommerce і одразу видаляється. Способи оплати не налаштовано, тому оформити замовлення через форму на сайті не можна.
-- Доплату можна змінити лише через `setup.sh` або WP-CLI, окремого поля в адмінці немає.
-- Позначка в каталозі діє лише на нові додавання в кошик. Планшет, який уже лежить у кошику, лишається там зі своєю доплатою, навіть якщо позначку прибрали або каталог зламався.
-- Якщо магазин прибере доплату, коли планшет уже в кошику, рядок «Планшет» залишиться, а ціна стане звичайною.
-- Перемикання фото залежить від порядку в галереї: перше фото з кнопками, друге з планшетом.
-- «Замовити знову» не переносить вибір планшета.
-- Виведення блоку й кеш перевіряє `check.sh`, окремих модульних тестів для них немає.
+- This is a demo on local sites with SQLite and on WordPress.com previews. The plugin has not been tested on a production server.
+- Only a simple product and the classic Storefront theme have been tested. The block may not appear in block themes.
+- The cache does not notice a change if the file size is the same and the modification time matches to the second.
+- An error is logged on every page view, so the log grows quickly on a busy site. A product with a tablet price gets two entries, because both the specs block and the option read the catalog.
+- A catalog from a URL is not updated at once: the plugin waits up to 5 minutes, and GitHub may cache the file for a few minutes more. The download happens during a page view, so once in 5 minutes one visitor may wait up to 5 seconds.
+- With such a small catalog the cache gives almost no gain; it shows the approach.
+- The theme has been viewed only in Chrome. There are no automated tests for the theme and for filling the shops.
+- `fill-shop.php` does not delete products that are missing from the data file, and it rebuilds the menu every time.
+- The test order is created through the WooCommerce API and deleted right away. Payment methods are not configured, so an order cannot be placed through the form on the site.
+- The extra price can be changed only with `setup.sh` or WP-CLI; there is no field for it in the admin area.
+- The flag in the catalog affects only new additions to the cart. A tablet that is already in the cart stays there with its extra price, even if the flag is removed or the catalog breaks.
+- If a shop removes the extra price while a tablet is in the cart, the "Tablet" line stays, but the price becomes regular.
+- Photo switching depends on the gallery order: the first photo is with buttons, the second one is with the tablet.
+- "Order again" does not carry over the tablet choice.
+- Printing the block and the cache are covered by `check.sh`; there are no separate unit tests for them.
 
-## Використання AI
+## Use of AI
 
-Код, тему, тести, скрипти, ілюстрації та цей README написано за допомогою AI (Claude) за моїм технічним завданням.
+The code, theme, tests, scripts, illustrations and this README were written with AI (Claude) from my technical specification.
