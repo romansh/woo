@@ -100,6 +100,14 @@ install_plugin() {
 	site_wp "$site" plugin activate "$PLUGIN"
 }
 
+# Prepares the site for "studio preview": published copies read the catalog
+# from GitHub, and logs with local paths are not uploaded.
+prepare_preview() {
+	link_from_repo "$REPO_DIR/plugin/shared-specs-online" "$SITES_DIR/$1/wp-content/plugins/shared-specs-online"
+	site_wp "$1" plugin activate shared-specs-online
+	printf 'wp-content/debug.log\nwp-content/uploads/wc-logs/\n' >"$SITES_DIR/$1/.deployignore"
+}
+
 # Links our child theme of Storefront and switches to it.
 install_theme() {
 	local site="$1"
@@ -131,6 +139,7 @@ setup_site() {
 
 	configure_site "$site" "$@"
 	install_plugin "$site"
+	prepare_preview "$site"
 	install_theme "$site"
 
 	# Categories, products, pages and the menu come from scripts/<site>.json.

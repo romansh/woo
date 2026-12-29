@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shared Product Specs
  * Description:       Shows product specs from a JSON catalog shared by several WooCommerce shops.
- * Version:           0.5.0
+ * Version:           0.5.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -39,5 +39,6 @@ add_action( 'woocommerce_before_add_to_cart_button', 'shared_specs_render_tablet
 add_action( 'wp_enqueue_scripts', 'shared_specs_enqueue_assets' );
 add_filter( 'woocommerce_add_cart_item_data', 'shared_specs_add_tablet_to_cart', 10, 2 );
 add_action( 'woocommerce_before_calculate_totals', 'shared_specs_set_cart_prices' );
+add_action( 'woocommerce_before_calculate_totals', 'shared_specs_set_cart_images' );
 add_filter( 'woocommerce_get_item_data', 'shared_specs_show_tablet_in_cart', 10, 2 );
 add_action( 'woocommerce_checkout_create_order_line_item', 'shared_specs_save_tablet_in_order', 10, 3 );

@@ -2,7 +2,7 @@
 Theme Name:   Demo Shop
 Description:  A warm look for a small grill shop. Child theme of Storefront.
 Template:     storefront
-Version:      0.1.0
+Version:      0.1.1
 Requires PHP: 8.1
 License:      GPL-2.0-or-later
 Text Domain:  demo-shop
@@ -252,6 +252,14 @@ textarea,
 
 	.storefront-product-categories ul.products {
 		grid-template-columns: repeat(3, 1fr);
+	}
+
+	/* Storefront stretches the cart and checkout blocks beyond the page column on wide screens. */
+	.storefront-align-wide.storefront-full-width-content .hentry .entry-content .alignwide {
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 0;
+		padding-right: 0;
 	}
 
 	/* Storefront leaves too much empty space under breadcrumbs and page titles. */

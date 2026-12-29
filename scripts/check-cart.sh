@@ -63,6 +63,11 @@ read_page() {
 	CHECKBOXES="$(grep -c 'name="shared_specs_tablet"' "$page" || true)"
 }
 
+# Prints the image name of a cart item without the suffix WordPress may add: grill-tablet.
+cart_photo() {
+	jq -r --argjson item "$1" '.items[$item].images[0].src' | sed -E 's#.*/##; s#(-[0-9]+)?\.png$##'
+}
+
 # The store API returns prices in cents.
 check_with_option() {
 	local site="$1" label="$2" value="$3"
@@ -89,6 +94,8 @@ check_with_option() {
 	expect "cart lines" 2 "$(jq '.items | length' <<<"$cart")"
 	expect "price with tablet" "${full}00" "$(jq -r '.items[0].prices.price' <<<"$cart")"
 	expect "choice in cart" "$label: $value" "$(jq -r '.items[0].item_data[0] | "\(.key // .name): \(.value)"' <<<"$cart")"
+	expect "photo with tablet" grill-tablet "$(cart_photo 0 <<<"$cart")"
+	expect "photo without tablet" grill-buttons "$(cart_photo 1 <<<"$cart")"
 	expect "price without tablet" "${price}00" "$(jq -r '.items[1].prices.price' <<<"$cart")"
 	expect "cart total" "$((full * 2 + price))00" "$(jq -r '.totals.total_items' <<<"$cart")"
 

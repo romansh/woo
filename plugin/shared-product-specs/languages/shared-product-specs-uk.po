@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shared Product Specs 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shared-product-specs\n"
-"POT-Creation-Date: 2026-12-29T20:22:17+00:00\n"
+"POT-Creation-Date: 2026-12-29T21:24:33+00:00\n"
 "PO-Revision-Date: 2026-12-29 17:42+0000\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -83,10 +83,10 @@ msgstr "Планшет замість кнопок"
 msgid "Total:"
 msgstr "Разом:"
 
-#: includes/tablet-option.php:149 includes/tablet-option.php:166
+#: includes/tablet-option.php:172 includes/tablet-option.php:189
 msgid "Control panel"
 msgstr "Панель керування"
 
-#: includes/tablet-option.php:150 includes/tablet-option.php:166
+#: includes/tablet-option.php:173 includes/tablet-option.php:189
 msgid "Tablet"
 msgstr "Планшет"

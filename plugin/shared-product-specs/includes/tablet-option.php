@@ -90,8 +90,8 @@ function shared_specs_enqueue_assets(): void {
 		return;
 	}
 
-	wp_enqueue_style( 'shared-specs', plugins_url( 'assets/product.css', __DIR__ ), array(), '0.5.0' );
-	wp_enqueue_script( 'shared-specs-tablet', plugins_url( 'assets/tablet-option.js', __DIR__ ), array(), '0.5.0', array( 'in_footer' => true ) );
+	wp_enqueue_style( 'shared-specs', plugins_url( 'assets/product.css', __DIR__ ), array(), '0.5.1' );
+	wp_enqueue_script( 'shared-specs-tablet', plugins_url( 'assets/tablet-option.js', __DIR__ ), array(), '0.5.1', array( 'in_footer' => true ) );
 }
 
 /**
@@ -133,6 +133,29 @@ function shared_specs_set_cart_prices( WC_Cart $cart ): void {
 
 		$product = wc_get_product( $cart_item['product_id'] );
 		$cart_item['data']->set_price( (float) $product->get_price() + shared_specs_get_tablet_price( $product ) );
+	}
+}
+
+/**
+ * Shows the photo with the tablet for cart items with the tablet.
+ *
+ * Every cart item has its own product object, so the product in the shop and
+ * the same grill without the tablet keep their main photo.
+ *
+ * @param WC_Cart $cart Cart.
+ */
+function shared_specs_set_cart_images( WC_Cart $cart ): void {
+	foreach ( $cart->get_cart() as $cart_item ) {
+		if ( empty( $cart_item['shared_specs_tablet'] ) ) {
+			continue;
+		}
+
+		// The main photo is not in the gallery, so the second photo of the product is the first one here.
+		$gallery = wc_get_product( $cart_item['product_id'] )->get_gallery_image_ids();
+
+		if ( $gallery ) {
+			$cart_item['data']->set_image_id( $gallery[0] );
+		}
 	}
 }
 
