@@ -91,15 +91,35 @@ install_plugin() {
 	site_wp "$site" plugin activate "$PLUGIN"
 }
 
+# Uploads an image once and prints its ID.
+image_id() {
+	local site="$1" name="$2"
+	local id
+
+	id="$(site_wp "$site" post list --post_type=attachment --post_status=inherit --name="$name" --field=ID)"
+
+	if [ -z "$id" ]; then
+		id="$(site_wp "$site" media import "$REPO_DIR/images/$name.png" --porcelain)"
+	fi
+
+	echo "$id"
+}
+
 # Creates the product, or updates it if the SKU already exists.
 save_product() {
-	local site="$1" name="$2" slug="$3" price="$4" description="$5"
-	local id
+	local site="$1" name="$2" slug="$3" price="$4" tablet_price="$5" description="$6"
+	local id buttons_image tablet_image
+
+	buttons_image="$(image_id "$site" grill-buttons)"
+	tablet_image="$(image_id "$site" grill-tablet)"
+
 	local fields=(
 		--name="$name"
 		--slug="$slug"
 		--regular_price="$price"
 		--short_description="$description"
+		--meta_data="[{\"key\":\"shared_specs_tablet_price\",\"value\":\"$tablet_price\"}]"
+		--images="[{\"id\":$buttons_image},{\"id\":$tablet_image}]"
 		--status=publish
 		--user=admin
 	)
@@ -133,7 +153,7 @@ verify_site() {
 setup_ua() {
 	configure_site shop-ua uk UA UAH right_space " " "," cm
 	install_plugin shop-ua
-	save_product shop-ua "Газовий гриль Приклад 100" gazovyi-hryl-pryklad-100 54990 \
+	save_product shop-ua "Газовий гриль Приклад 100" gazovyi-hryl-pryklad-100 54990 6000 \
 		"Вигаданий гриль для демонстрації."
 	verify_site shop-ua uk UAH
 }
@@ -141,7 +161,7 @@ setup_ua() {
 setup_us() {
 	configure_site shop-us en_US US:CA USD left "," "." in
 	install_plugin shop-us
-	save_product shop-us "Example 100 Gas Grill" example-100-gas-grill 1299 \
+	save_product shop-us "Example 100 Gas Grill" example-100-gas-grill 1299 150 \
 		"A fictional grill for demonstration."
 	verify_site shop-us en_US USD
 }

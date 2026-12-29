@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T17:42:04+00:00\n"
-"Project-Id-Version: Shared Product Specs 0.1.0\n"
+"POT-Creation-Date: 2026-12-29T19:26:42+00:00\n"
+"Project-Id-Version: Shared Product Specs 0.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shared-product-specs\n"
 "X-Domain: shared-product-specs\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -74,4 +74,22 @@ msgstr ""
 
 #: includes/display.php:89
 msgid "Maximum temperature"
+msgstr ""
+
+#: includes/tablet-option.php:54
+msgid "Tablet instead of buttons"
+msgstr ""
+
+#: includes/tablet-option.php:58
+msgid "Total:"
+msgstr ""
+
+#: includes/tablet-option.php:132
+#: includes/tablet-option.php:149
+msgid "Control panel"
+msgstr ""
+
+#: includes/tablet-option.php:133
+#: includes/tablet-option.php:149
+msgid "Tablet"
 msgstr ""

@@ -1,0 +1,12 @@
+.shared-specs.shop_attributes th,
+.shared-specs.shop_attributes td {
+	padding: 0.4em 0.8em;
+}
+
+.shared-specs-options {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25em 1em;
+	margin-bottom: 1em;
+}
