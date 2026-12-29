@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="712" rx="380" ry="22" fill="#dcd8d0"/>
+	<rect x="325" y="508" width="350" height="24" fill="#8d969d"/>
+	<circle cx="322" cy="520" r="175" fill="#15181b"/>
+	<circle cx="322" cy="520" r="140" fill="none" stroke="#3d454b" stroke-width="10"/>
+	<circle cx="322" cy="520" r="78" fill="url(#steel)"/>
+	<circle cx="322" cy="472" r="11" fill="#8d969d"/>
+	<circle cx="368" cy="505" r="11" fill="#8d969d"/>
+	<circle cx="350" cy="559" r="11" fill="#8d969d"/>
+	<circle cx="294" cy="559" r="11" fill="#8d969d"/>
+	<circle cx="276" cy="505" r="11" fill="#8d969d"/>
+	<circle cx="322" cy="520" r="20" fill="#23272b"/>
+	<circle cx="678" cy="520" r="175" fill="#15181b"/>
+	<circle cx="678" cy="520" r="140" fill="none" stroke="#3d454b" stroke-width="10"/>
+	<circle cx="678" cy="520" r="78" fill="url(#steel)"/>
+	<circle cx="678" cy="472" r="11" fill="#8d969d"/>
+	<circle cx="724" cy="505" r="11" fill="#8d969d"/>
+	<circle cx="706" cy="559" r="11" fill="#8d969d"/>
+	<circle cx="650" cy="559" r="11" fill="#8d969d"/>
+	<circle cx="632" cy="505" r="11" fill="#8d969d"/>
+	<circle cx="678" cy="520" r="20" fill="#23272b"/>
+</svg>

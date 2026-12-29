@@ -1,8 +1,55 @@
 {
+	"GRILL-50": {
+		"grates": 2,
+		"volume_l": 35,
+		"power_kw": 7,
+		"max_temp_c": 280
+	},
 	"GRILL-100": {
 		"grates": 3,
 		"volume_l": 60,
 		"power_kw": 12,
+		"max_temp_c": 300,
+		"tablet": true
+	},
+	"GRILL-200": {
+		"grates": 4,
+		"volume_l": 85,
+		"power_kw": 16,
+		"max_temp_c": 320
+	},
+	"GRILL-C30": {
+		"grates": 1,
+		"volume_l": 45,
+		"max_temp_c": 350
+	},
+	"GRILL-E20": {
+		"grates": 1,
+		"power_kw": 2.2,
+		"max_temp_c": 250
+	},
+	"PART-KNOB": {},
+	"PART-THERMO": {
+		"max_temp_c": 400
+	},
+	"PART-WHEEL": {},
+	"PART-SHELF": {},
+	"PART-HANDLE": {},
+	"PART-TABLET": {},
+	"ACC-COVER": {},
+	"ACC-BRUSH": {},
+	"ACC-TONGS": {},
+	"ACC-SPATULA": {},
+	"ACC-GLOVES": {
+		"max_temp_c": 250
+	},
+	"ACC-STONE": {
+		"max_temp_c": 400
+	},
+	"ACC-PROBE": {
 		"max_temp_c": 300
-	}
+	},
+	"ACC-SKEWERS": {},
+	"ACC-GRATE": {},
+	"ACC-BASKET": {}
 }

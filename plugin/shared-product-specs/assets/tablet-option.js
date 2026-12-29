@@ -1,5 +1,5 @@
 /**
- * Updates the total on the product page. The real price is set by the server.
+ * Updates the total and the photo on the product page. The real price is set by the server.
  *
  * @package Shared_Product_Specs
  */
@@ -31,9 +31,21 @@
 		total.textContent = formatPrice( price * Number( quantity.value ) );
 	}
 
+	// Photo 1 shows the buttons, photo 2 shows the tablet.
+	function updatePhoto() {
+		const thumbnails = document.querySelectorAll( '.woocommerce-product-gallery .flex-control-thumbs img' );
+		const thumbnail  = thumbnails[ checkbox.checked ? 1 : 0 ];
+
+		if ( thumbnail ) {
+			thumbnail.click();
+		}
+	}
+
+	checkbox.addEventListener( 'change', updatePhoto );
 	form.addEventListener( 'input', updateTotal );
 	form.addEventListener( 'change', updateTotal );
 
 	// The browser may restore a checked box after a page reload.
 	updateTotal();
+	window.addEventListener( 'load', updatePhoto );
 } )();

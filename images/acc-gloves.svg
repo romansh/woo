@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="810" rx="360" ry="22" fill="#dcd8d0"/>
+	<g transform="translate(-60 0)">
+	<ellipse cx="478" cy="520" rx="48" ry="88" transform="rotate(22 478 520)" fill="url(#red)"/>
+	<path d="M250 700 V430 Q250 290 355 290 Q460 290 460 430 V700 Z" fill="url(#red)"/>
+	<rect x="236" y="680" width="238" height="100" rx="16" fill="#8a2f1c"/>
+	<rect x="236" y="712" width="238" height="12" fill="#fff" fill-opacity="0.25"/>
+	</g>
+	<g transform="translate(1060 0) scale(-1 1)">
+	<ellipse cx="478" cy="520" rx="48" ry="88" transform="rotate(22 478 520)" fill="url(#lid)"/>
+	<path d="M250 700 V430 Q250 290 355 290 Q460 290 460 430 V700 Z" fill="url(#lid)"/>
+	<rect x="236" y="680" width="238" height="100" rx="16" fill="#15181b"/>
+	<rect x="236" y="712" width="238" height="12" fill="#fff" fill-opacity="0.25"/>
+	</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="800" rx="250" ry="22" fill="#dcd8d0"/>
+	<rect x="455" y="700" width="90" height="60" fill="#8d969d"/>
+	<rect x="370" y="752" width="260" height="26" rx="10" fill="#23272b"/>
+	<rect x="170" y="250" width="660" height="460" rx="40" fill="#15181b"/>
+	<rect x="202" y="282" width="596" height="396" rx="16" fill="#16364a"/>
+	<path d="M290 558 A115 115 0 1 1 490 558" fill="none" stroke="#2f5d78" stroke-width="30" stroke-linecap="round"/>
+	<path d="M290 558 A115 115 0 0 1 400 385" fill="none" stroke="#f08a3c" stroke-width="30" stroke-linecap="round"/>
+	<path d="M390 440 c30 36 44 56 44 78 a44 44 0 0 1 -88 0 c0 -22 14 -42 44 -78" fill="#f08a3c"/>
+	<rect x="570" y="390" width="180" height="28" rx="14" fill="#8fc7e0"/>
+	<rect x="570" y="450" width="130" height="28" rx="14" fill="#4d86a3"/>
+	<rect x="570" y="510" width="160" height="28" rx="14" fill="#4d86a3"/>
+	<rect x="570" y="578" width="96" height="44" rx="22" fill="#5cc08a"/>
+</svg>

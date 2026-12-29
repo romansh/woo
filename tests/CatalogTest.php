@@ -58,6 +58,32 @@ final class CatalogTest extends TestCase {
 		( new Shared_Specs_Catalog( $this->path ) )->get_specs( 'SKU-2' );
 	}
 
+	public function test_product_may_have_only_some_specs(): void {
+		file_put_contents( $this->path, '{"SKU-1":{"max_temp_c":400,"colour":"red"}}' );
+
+		$this->assertSame( array( 'max_temp_c' => 400 ), ( new Shared_Specs_Catalog( $this->path ) )->get_specs( 'SKU-1' ) );
+	}
+
+	public function test_product_may_have_no_specs(): void {
+		file_put_contents( $this->path, '{"SKU-1":{}}' );
+
+		$this->assertSame( array(), ( new Shared_Specs_Catalog( $this->path ) )->get_specs( 'SKU-1' ) );
+	}
+
+	public function test_returns_tablet_flag(): void {
+		file_put_contents( $this->path, '{"SKU-1":{"grates":3,"tablet":true},"SKU-2":{"tablet":false}}' );
+		$catalog = new Shared_Specs_Catalog( $this->path );
+
+		$this->assertSame(
+			array(
+				'grates' => 3,
+				'tablet' => true,
+			),
+			$catalog->get_specs( 'SKU-1' )
+		);
+		$this->assertSame( array( 'tablet' => false ), $catalog->get_specs( 'SKU-2' ) );
+	}
+
 	#[DataProvider( 'bad_content' )]
 	public function test_bad_content( string $json, string $message ): void {
 		file_put_contents( $this->path, $json );
@@ -70,9 +96,12 @@ final class CatalogTest extends TestCase {
 		return array(
 			'broken JSON'       => array( '{broken', 'Catalog file is not valid JSON.' ),
 			'empty file'        => array( '', 'Catalog file is not valid JSON.' ),
-			'missing field'     => array( '{"SKU-1":{"grates":3}}', 'Product specs are incomplete or not numeric.' ),
-			'text, not number'  => array( '{"SKU-1":{"grates":"3","volume_l":60,"power_kw":12,"max_temp_c":300}}', 'Product specs are incomplete or not numeric.' ),
-			'product is a text' => array( '{"SKU-1":"text"}', 'Product specs are incomplete or not numeric.' ),
+			'text, not number'  => array( '{"SKU-1":{"grates":"3"}}', 'Spec "grates" is not a number.' ),
+			'null, not number'  => array( '{"SKU-1":{"power_kw":null}}', 'Spec "power_kw" is not a number.' ),
+			'tablet is a text'  => array( '{"SKU-1":{"tablet":"yes"}}', 'Spec "tablet" is not true or false.' ),
+			'tablet is 1'       => array( '{"SKU-1":{"tablet":1}}', 'Spec "tablet" is not true or false.' ),
+			'product is a text' => array( '{"SKU-1":"text"}', 'Product entry is not an object.' ),
+			'product is null'   => array( '{"SKU-1":null}', 'SKU is not in the catalog.' ),
 		);
 	}
 

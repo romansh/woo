@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T19:26:42+00:00\n"
-"Project-Id-Version: Shared Product Specs 0.3.0\n"
+"POT-Creation-Date: 2026-12-29T20:22:17+00:00\n"
+"Project-Id-Version: Shared Product Specs 0.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shared-product-specs\n"
 "X-Domain: shared-product-specs\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -24,72 +24,72 @@ msgstr ""
 msgid "Shows product specs from a JSON catalog shared by several WooCommerce shops."
 msgstr ""
 
+#: includes/display.php:54
+msgid "Number of grates"
+msgstr ""
+
 #. translators: %s: volume in cubic feet.
-#: includes/display.php:61
+#: includes/display.php:62
 #, php-format
 msgid "%s cu ft"
 msgstr ""
 
-#. translators: %s: power in BTU per hour.
-#: includes/display.php:63
-#, php-format
-msgid "%s BTU/h"
-msgstr ""
-
-#. translators: %s: temperature in degrees Fahrenheit.
-#: includes/display.php:65
-#, php-format
-msgid "%s °F"
-msgstr ""
-
 #. translators: %s: volume in litres.
-#: includes/display.php:68
+#: includes/display.php:65
 #, php-format
 msgid "%s L"
 msgstr ""
 
+#: includes/display.php:69
+msgid "Volume"
+msgstr ""
+
+#. translators: %s: power in BTU per hour.
+#: includes/display.php:77
+#, php-format
+msgid "%s BTU/h"
+msgstr ""
+
 #. translators: %s: power in kilowatts.
-#: includes/display.php:70
+#: includes/display.php:80
 #, php-format
 msgid "%s kW"
 msgstr ""
 
+#: includes/display.php:84
+msgid "Power"
+msgstr ""
+
+#. translators: %s: temperature in degrees Fahrenheit.
+#: includes/display.php:92
+#, php-format
+msgid "%s °F"
+msgstr ""
+
 #. translators: %s: temperature in degrees Celsius.
-#: includes/display.php:72
+#: includes/display.php:95
 #, php-format
 msgid "%s °C"
 msgstr ""
 
-#: includes/display.php:77
-msgid "Number of grates"
-msgstr ""
-
-#: includes/display.php:81
-msgid "Volume"
-msgstr ""
-
-#: includes/display.php:85
-msgid "Power"
-msgstr ""
-
-#: includes/display.php:89
+#: includes/display.php:99
 msgid "Maximum temperature"
 msgstr ""
 
-#: includes/tablet-option.php:54
+#: includes/tablet-option.php:68
 msgid "Tablet instead of buttons"
 msgstr ""
 
-#: includes/tablet-option.php:58
+#: includes/tablet-option.php:72
 msgid "Total:"
 msgstr ""
 
-#: includes/tablet-option.php:132
 #: includes/tablet-option.php:149
+#: includes/tablet-option.php:166
 msgid "Control panel"
 msgstr ""
 
-#: includes/tablet-option.php:133
-#: includes/tablet-option.php:149
+#: includes/tablet-option.php:150
+#: includes/tablet-option.php:166
 msgid "Tablet"
 msgstr ""

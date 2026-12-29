@@ -1,0 +1,284 @@
+{
+	"tagline": "A fictional shop for grills and accessories",
+	"categories": [
+		{
+			"slug": "grills",
+			"name": "Grills",
+			"image": "grill-200"
+		},
+		{
+			"slug": "parts",
+			"name": "Parts",
+			"image": "part-knob"
+		},
+		{
+			"slug": "accessories",
+			"name": "Accessories",
+			"image": "acc-tongs"
+		}
+	],
+	"products": [
+		{
+			"sku": "GRILL-50",
+			"slug": "example-50-compact-gas-grill",
+			"name": "Example 50 Compact Gas Grill",
+			"description": "A small tabletop grill for a balcony or a road trip.",
+			"category": "grills",
+			"images": [
+				"grill-50"
+			],
+			"price": 449,
+			"sale_price": 399,
+			"added": "2026-09-05"
+		},
+		{
+			"sku": "GRILL-100",
+			"slug": "example-100-gas-grill",
+			"name": "Example 100 Gas Grill",
+			"description": "An all-round backyard grill, with buttons or a control tablet.",
+			"category": "grills",
+			"images": [
+				"grill-buttons",
+				"grill-tablet"
+			],
+			"price": 1299,
+			"tablet_price": 150,
+			"featured": true,
+			"added": "2026-09-01"
+		},
+		{
+			"sku": "GRILL-200",
+			"slug": "example-200-gas-grill",
+			"name": "Example 200 Gas Grill",
+			"description": "A large grill for big companies and long evenings.",
+			"category": "grills",
+			"images": [
+				"grill-200"
+			],
+			"price": 1899,
+			"featured": true,
+			"added": "2026-11-10"
+		},
+		{
+			"sku": "GRILL-C30",
+			"slug": "example-c30-charcoal-grill",
+			"name": "Example C30 Charcoal Grill",
+			"description": "A classic round charcoal grill with a lid.",
+			"category": "grills",
+			"images": [
+				"grill-c30"
+			],
+			"price": 249,
+			"added": "2026-09-10"
+		},
+		{
+			"sku": "GRILL-E20",
+			"slug": "example-e20-electric-grill",
+			"name": "Example E20 Electric Grill",
+			"description": "A grill on a stand for terraces where open fire is not allowed.",
+			"category": "grills",
+			"images": [
+				"grill-e20"
+			],
+			"price": 329,
+			"added": "2026-12-12"
+		},
+		{
+			"sku": "PART-KNOB",
+			"slug": "control-knob",
+			"name": "Control Knob",
+			"description": "A spare knob for the flame control.",
+			"category": "parts",
+			"images": [
+				"part-knob"
+			],
+			"price": 12,
+			"added": "2026-10-01"
+		},
+		{
+			"sku": "PART-THERMO",
+			"slug": "lid-thermometer",
+			"name": "Lid Thermometer",
+			"description": "A dial thermometer that fits into the grill lid.",
+			"category": "parts",
+			"images": [
+				"part-thermo"
+			],
+			"price": 29,
+			"added": "2026-10-12"
+		},
+		{
+			"sku": "PART-WHEEL",
+			"slug": "wheel-set",
+			"name": "Wheel Set, 2 pcs",
+			"description": "Two wheels with an axle for the grill cart.",
+			"category": "parts",
+			"images": [
+				"part-wheel"
+			],
+			"price": 35,
+			"added": "2026-10-03"
+		},
+		{
+			"sku": "PART-SHELF",
+			"slug": "side-shelf",
+			"name": "Side Shelf",
+			"description": "A folding shelf with hooks for tools.",
+			"category": "parts",
+			"images": [
+				"part-shelf"
+			],
+			"price": 79,
+			"sale_price": 65,
+			"added": "2026-10-08"
+		},
+		{
+			"sku": "PART-HANDLE",
+			"slug": "lid-handle",
+			"name": "Lid Handle",
+			"description": "A steel lid handle with mounts.",
+			"category": "parts",
+			"images": [
+				"part-handle"
+			],
+			"price": 39,
+			"added": "2026-10-05"
+		},
+		{
+			"sku": "PART-TABLET",
+			"slug": "control-tablet",
+			"name": "Control Tablet",
+			"description": "A touch panel instead of buttons: temperature and timer on one screen.",
+			"category": "parts",
+			"images": [
+				"part-tablet"
+			],
+			"price": 199,
+			"added": "2026-12-20"
+		},
+		{
+			"sku": "ACC-COVER",
+			"slug": "grill-cover",
+			"name": "Grill Cover",
+			"description": "A thick cover that protects the grill from rain and dust.",
+			"category": "accessories",
+			"images": [
+				"acc-cover"
+			],
+			"price": 69,
+			"featured": true,
+			"added": "2026-09-12"
+		},
+		{
+			"sku": "ACC-BRUSH",
+			"slug": "cleaning-brush",
+			"name": "Cleaning Brush",
+			"description": "A brush with a wooden handle for grates.",
+			"category": "accessories",
+			"images": [
+				"acc-brush"
+			],
+			"price": 19,
+			"added": "2026-09-15"
+		},
+		{
+			"sku": "ACC-TONGS",
+			"slug": "tongs",
+			"name": "Tongs",
+			"description": "Long tongs with heat-resistant grips.",
+			"category": "accessories",
+			"images": [
+				"acc-tongs"
+			],
+			"price": 24,
+			"added": "2026-09-18"
+		},
+		{
+			"sku": "ACC-SPATULA",
+			"slug": "spatula",
+			"name": "Spatula",
+			"description": "A steel spatula with a wooden handle.",
+			"category": "accessories",
+			"images": [
+				"acc-spatula"
+			],
+			"price": 22,
+			"added": "2026-09-20"
+		},
+		{
+			"sku": "ACC-GLOVES",
+			"slug": "heat-resistant-gloves",
+			"name": "Heat-Resistant Gloves",
+			"description": "A pair of gloves for working near the fire.",
+			"category": "accessories",
+			"images": [
+				"acc-gloves"
+			],
+			"price": 34,
+			"sale_price": 27,
+			"added": "2026-10-20"
+		},
+		{
+			"sku": "ACC-STONE",
+			"slug": "pizza-stone",
+			"name": "Pizza Stone",
+			"description": "A round stone with handles for pizza and bread.",
+			"category": "accessories",
+			"images": [
+				"acc-stone"
+			],
+			"price": 59,
+			"added": "2026-12-05"
+		},
+		{
+			"sku": "ACC-PROBE",
+			"slug": "meat-probe-thermometer",
+			"name": "Meat Probe Thermometer",
+			"description": "A digital thermometer with a wired probe.",
+			"category": "accessories",
+			"images": [
+				"acc-probe"
+			],
+			"price": 45,
+			"featured": true,
+			"added": "2026-11-18"
+		},
+		{
+			"sku": "ACC-SKEWERS",
+			"slug": "skewer-set",
+			"name": "Skewer Set, 4 pcs",
+			"description": "Steel skewers with ring handles.",
+			"category": "accessories",
+			"images": [
+				"acc-skewers"
+			],
+			"price": 29,
+			"sale_price": 24,
+			"added": "2026-10-25"
+		},
+		{
+			"sku": "ACC-GRATE",
+			"slug": "cast-iron-grate",
+			"name": "Cast-Iron Grate",
+			"description": "A heavy grate that holds the heat well.",
+			"category": "accessories",
+			"images": [
+				"acc-grate"
+			],
+			"price": 89,
+			"added": "2026-11-02"
+		},
+		{
+			"sku": "ACC-BASKET",
+			"slug": "vegetable-basket",
+			"name": "Vegetable Basket",
+			"description": "A perforated basket for vegetables and small pieces.",
+			"category": "accessories",
+			"images": [
+				"acc-basket"
+			],
+			"price": 32,
+			"added": "2026-11-28"
+		}
+	]
+}

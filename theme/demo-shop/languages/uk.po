@@ -1,0 +1,56 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-29 20:00+0000\n"
+"POT-Creation-Date: 2026-12-29T19:51:45+00:00\n"
+"Project-Id-Version: Demo Shop 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/demo-shop\n"
+"X-Domain: demo-shop\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Demo Shop"
+msgstr "Demo Shop"
+
+#. Description of the theme
+#: style.css:3
+msgid "A warm look for a small grill shop. Child theme of Storefront."
+msgstr "Теплий вигляд для невеликої крамниці грилів. Дочірня тема Storefront."
+
+#: functions.php:77
+msgid "Grills for long summer evenings"
+msgstr "Грилі для довгих літніх вечорів"
+
+#: functions.php:78
+msgid "A small fictional shop: grills, spare parts and accessories."
+msgstr "Маленька вигадана крамниця: грилі, запчастини та аксесуари."
+
+#: functions.php:80
+msgid "View the catalog"
+msgstr "Перейти до каталогу"
+
+#: functions.php:99
+msgid "Shop by category"
+msgstr "Категорії"
+
+#: functions.php:100
+msgid "New arrivals"
+msgstr "Нові надходження"
+
+#: functions.php:101
+msgid "Special offers"
+msgstr "Акції"
+
+#: functions.php:102
+msgid "We recommend"
+msgstr "Радимо"
+
+#: functions.php:118
+msgid "A demo shop. All products are fictional."
+msgstr "Демонстраційний магазин. Усі товари вигадані."

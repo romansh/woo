@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shared Product Specs
  * Description:       Shows product specs from a JSON catalog shared by several WooCommerce shops.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce

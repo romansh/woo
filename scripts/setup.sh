@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
 # Creates and fills two local WooCommerce shops in WordPress Studio.
-# Safe to run again: existing sites are kept, only settings and the product are updated.
+# Safe to run again: existing sites are kept, only settings and demo content are updated.
 #
 # Usage: [SITES_DIR=/path/to/sites] scripts/setup.sh
 
 set -euo pipefail
 
 SITES_DIR="${SITES_DIR:-/home/roman/php/run/studio}"
-SKU="GRILL-100"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 PLUGIN="shared-product-specs"
+THEME="demo-shop"
 
 # Runs WP-CLI inside one site: site_wp shop-ua plugin list
 site_wp() {
@@ -39,14 +39,15 @@ create_site() {
 	fi
 }
 
-# Installs the theme, WooCommerce and translations, then applies shop settings.
+# Installs Storefront, WooCommerce and translations, then applies shop settings.
 configure_site() {
 	local site="$1" locale="$2" country="$3" currency="$4"
 	local currency_pos="$5" thousand_sep="$6" decimal_sep="$7" dimension_unit="$8"
 
-	# The theme goes first: the first WP-CLI command after WooCommerce activation
+	# Storefront is the parent of our theme, so it is installed but not activated.
+	# It goes first: the first WP-CLI command after WooCommerce activation
 	# may stop silently with exit code 0.
-	site_wp "$site" theme install storefront --activate
+	site_wp "$site" theme install storefront
 	site_wp "$site" plugin install woocommerce --activate
 	site_wp "$site" option get woocommerce_version || true
 
@@ -76,104 +77,74 @@ configure_site() {
 	site_wp "$site" rewrite structure '/%postname%/'
 }
 
-# Links the plugin from the repository and tells it where the catalog is.
-install_plugin() {
-	local site="$1"
-	local link="$SITES_DIR/$site/wp-content/plugins/$PLUGIN"
+# Makes a symlink from the site to a directory in the repository.
+link_from_repo() {
+	local source="$1" link="$2"
 
 	if [ -e "$link" ] && [ ! -L "$link" ]; then
 		echo "$link exists and is not a symlink" >&2
 		return 1
 	fi
 
-	ln -sfn "$REPO_DIR/plugin/$PLUGIN" "$link"
+	ln -sfn "$source" "$link"
+}
+
+# Links the plugin and tells it where the catalog is.
+install_plugin() {
+	local site="$1"
+
+	link_from_repo "$REPO_DIR/plugin/$PLUGIN" "$SITES_DIR/$site/wp-content/plugins/$PLUGIN"
 	site_wp "$site" config set SHARED_SPECS_CATALOG_PATH "$REPO_DIR/catalog/products.json" --type=constant
 	site_wp "$site" plugin activate "$PLUGIN"
 }
 
-# Uploads an image once and prints its ID.
-image_id() {
-	local site="$1" name="$2"
-	local id
+# Links our child theme of Storefront and switches to it.
+install_theme() {
+	local site="$1"
 
-	id="$(site_wp "$site" post list --post_type=attachment --post_status=inherit --name="$name" --field=ID)"
-
-	if [ -z "$id" ]; then
-		id="$(site_wp "$site" media import "$REPO_DIR/images/$name.png" --porcelain)"
-	fi
-
-	echo "$id"
-}
-
-# Creates the product, or updates it if the SKU already exists.
-save_product() {
-	local site="$1" name="$2" slug="$3" price="$4" tablet_price="$5" description="$6"
-	local id buttons_image tablet_image
-
-	buttons_image="$(image_id "$site" grill-buttons)"
-	tablet_image="$(image_id "$site" grill-tablet)"
-
-	local fields=(
-		--name="$name"
-		--slug="$slug"
-		--regular_price="$price"
-		--short_description="$description"
-		--meta_data="[{\"key\":\"shared_specs_tablet_price\",\"value\":\"$tablet_price\"}]"
-		--images="[{\"id\":$buttons_image},{\"id\":$tablet_image}]"
-		--status=publish
-		--user=admin
-	)
-
-	id="$(site_wp "$site" wc product list --sku="$SKU" --field=id --user=admin)"
-
-	if [ -n "$id" ]; then
-		site_wp "$site" wc product update "$id" "${fields[@]}"
-	else
-		site_wp "$site" wc product create --sku="$SKU" "${fields[@]}"
-	fi
+	link_from_repo "$REPO_DIR/theme/$THEME" "$SITES_DIR/$site/wp-content/themes/$THEME"
+	site_wp "$site" theme activate "$THEME"
 }
 
 # Checks the real state, because exit codes alone are not reliable here.
 verify_site() {
 	local site="$1" locale="$2" currency="$3"
-	local expected="storefront|$locale|$currency|no|active"
+	local expected="$THEME|$locale|$currency|no|active"
 	local actual
 
-	actual="$(site_wp "$site" eval 'echo implode( "|", array( get_template(), get_locale(), get_woocommerce_currency(), get_option( "woocommerce_coming_soon" ), function_exists( "shared_specs_render" ) ? "active" : "inactive" ) );')"
+	actual="$(site_wp "$site" eval 'echo implode( "|", array( get_stylesheet(), get_locale(), get_woocommerce_currency(), get_option( "woocommerce_coming_soon" ), function_exists( "shared_specs_render" ) ? "active" : "inactive" ) );')"
 
 	if [ "$actual" != "$expected" ]; then
 		echo "$site: expected $expected, got $actual" >&2
 		return 1
 	fi
 
-	echo "$site is ready:"
-	site_wp "$site" wc product list --sku="$SKU" --fields=id,sku,name,regular_price,permalink --user=admin
+	echo "$site is ready: $(site_wp "$site" option get home)"
 }
 
-setup_ua() {
-	configure_site shop-ua uk UA UAH right_space " " "," cm
-	install_plugin shop-ua
-	save_product shop-ua "Газовий гриль Приклад 100" gazovyi-hryl-pryklad-100 54990 6000 \
-		"Вигаданий гриль для демонстрації."
-	verify_site shop-ua uk UAH
-}
+# Does everything for one site. Arguments after the site name go to configure_site.
+setup_site() {
+	local site="$1"
+	shift
 
-setup_us() {
-	configure_site shop-us en_US US:CA USD left "," "." in
-	install_plugin shop-us
-	save_product shop-us "Example 100 Gas Grill" example-100-gas-grill 1299 150 \
-		"A fictional grill for demonstration."
-	verify_site shop-us en_US USD
+	configure_site "$site" "$@"
+	install_plugin "$site"
+	install_theme "$site"
+
+	# Categories, products, pages and the menu come from scripts/<site>.json.
+	site_wp "$site" eval-file "$REPO_DIR/scripts/fill-shop.php" "$REPO_DIR/scripts/$site.json"
+
+	verify_site "$site" "$1" "$3"
 }
 
 # Sites are created one by one, because Studio assigns a free port to each.
 create_site shop-ua "Shop UA"
 create_site shop-us "Shop US"
 
-# The rest is independent, so both sites are filled in parallel.
-setup_ua &
+# The rest is independent, so both sites are set up in parallel.
+setup_site shop-ua uk UA UAH right_space " " "," cm &
 pid_ua=$!
-setup_us &
+setup_site shop-us en_US US:CA USD left "," "." in &
 pid_us=$!
 
 status=0

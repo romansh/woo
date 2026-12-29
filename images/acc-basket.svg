@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="740" rx="310" ry="22" fill="#dcd8d0"/>
+	<circle cx="350" cy="385" r="58" fill="#d2553a"/>
+	<path d="M350 330 l-14 -16 M350 330 l14 -16" stroke="#5c9a5a" stroke-width="9" stroke-linecap="round"/>
+	<circle cx="480" cy="372" r="62" fill="#f0b23c"/>
+	<ellipse cx="640" cy="388" rx="95" ry="40" transform="rotate(-12 640 388)" fill="#5c9a5a"/>
+	<rect x="92" y="408" width="110" height="28" rx="14" fill="#23272b"/>
+	<rect x="798" y="408" width="110" height="28" rx="14" fill="#23272b"/>
+	<path d="M200 430 H800 L745 690 Q740 712 718 712 H282 Q260 712 255 690 Z" fill="url(#steel)"/>
+	<circle cx="300" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="357" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="414" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="471" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="529" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="586" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="643" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="700" cy="505" r="15" fill="#8d969d"/>
+	<circle cx="314" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="367" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="420" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="473" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="527" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="580" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="633" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="686" cy="573" r="15" fill="#8d969d"/>
+	<circle cx="328" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="377" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="426" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="475" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="525" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="574" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="623" cy="641" r="15" fill="#8d969d"/>
+	<circle cx="672" cy="641" r="15" fill="#8d969d"/>
+	<rect x="180" y="404" width="640" height="36" rx="18" fill="#9aa3aa"/>
+</svg>

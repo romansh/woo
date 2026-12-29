@@ -1,0 +1,284 @@
+{
+	"tagline": "Вигадана крамниця грилів та аксесуарів",
+	"categories": [
+		{
+			"slug": "grills",
+			"name": "Грилі",
+			"image": "grill-200"
+		},
+		{
+			"slug": "parts",
+			"name": "Запчастини",
+			"image": "part-knob"
+		},
+		{
+			"slug": "accessories",
+			"name": "Аксесуари",
+			"image": "acc-tongs"
+		}
+	],
+	"products": [
+		{
+			"sku": "GRILL-50",
+			"slug": "kompaktnyi-hryl-pryklad-50",
+			"name": "Компактний газовий гриль Приклад 50",
+			"description": "Невеликий настільний гриль для балкона чи поїздок.",
+			"category": "grills",
+			"images": [
+				"grill-50"
+			],
+			"price": 18990,
+			"added": "2026-09-05"
+		},
+		{
+			"sku": "GRILL-100",
+			"slug": "hazovyi-hryl-pryklad-100",
+			"name": "Газовий гриль Приклад 100",
+			"description": "Універсальний гриль для подвірʼя: з кнопками або планшетом керування.",
+			"category": "grills",
+			"images": [
+				"grill-buttons",
+				"grill-tablet"
+			],
+			"price": 54990,
+			"tablet_price": 6000,
+			"featured": true,
+			"added": "2026-09-01"
+		},
+		{
+			"sku": "GRILL-200",
+			"slug": "hazovyi-hryl-pryklad-200",
+			"name": "Газовий гриль Приклад 200",
+			"description": "Великий гриль для компаній і довгих вечорів.",
+			"category": "grills",
+			"images": [
+				"grill-200"
+			],
+			"price": 79990,
+			"featured": true,
+			"added": "2026-11-10"
+		},
+		{
+			"sku": "GRILL-C30",
+			"slug": "vuhilnyi-hryl-pryklad-c30",
+			"name": "Вугільний гриль Приклад C30",
+			"description": "Класичний круглий гриль на вугіллі з кришкою.",
+			"category": "grills",
+			"images": [
+				"grill-c30"
+			],
+			"price": 10490,
+			"sale_price": 8990,
+			"added": "2026-09-10"
+		},
+		{
+			"sku": "GRILL-E20",
+			"slug": "elektrychnyi-hryl-pryklad-e20",
+			"name": "Електричний гриль Приклад E20",
+			"description": "Гриль на підставці для тераси, де не можна розводити вогонь.",
+			"category": "grills",
+			"images": [
+				"grill-e20"
+			],
+			"price": 13990,
+			"added": "2026-12-12"
+		},
+		{
+			"sku": "PART-KNOB",
+			"slug": "ruchka-rehuliatora",
+			"name": "Ручка регулятора",
+			"description": "Запасна ручка регулятора полумʼя.",
+			"category": "parts",
+			"images": [
+				"part-knob"
+			],
+			"price": 490,
+			"added": "2026-10-01"
+		},
+		{
+			"sku": "PART-THERMO",
+			"slug": "termometr-dlia-kryshky",
+			"name": "Термометр для кришки",
+			"description": "Стрілковий термометр, що вбудовується в кришку гриля.",
+			"category": "parts",
+			"images": [
+				"part-thermo"
+			],
+			"price": 1190,
+			"sale_price": 990,
+			"added": "2026-10-12"
+		},
+		{
+			"sku": "PART-WHEEL",
+			"slug": "komplekt-kolis",
+			"name": "Комплект коліс, 2 шт.",
+			"description": "Два колеса з віссю для візка гриля.",
+			"category": "parts",
+			"images": [
+				"part-wheel"
+			],
+			"price": 1490,
+			"added": "2026-10-03"
+		},
+		{
+			"sku": "PART-SHELF",
+			"slug": "bichna-polytsia",
+			"name": "Бічна полиця",
+			"description": "Відкидна полиця з гачками для приладдя.",
+			"category": "parts",
+			"images": [
+				"part-shelf"
+			],
+			"price": 3290,
+			"added": "2026-10-08"
+		},
+		{
+			"sku": "PART-HANDLE",
+			"slug": "ruchka-kryshky",
+			"name": "Ручка кришки",
+			"description": "Сталева ручка кришки з кріпленням.",
+			"category": "parts",
+			"images": [
+				"part-handle"
+			],
+			"price": 1590,
+			"added": "2026-10-05"
+		},
+		{
+			"sku": "PART-TABLET",
+			"slug": "planshet-keruvannia",
+			"name": "Планшет керування",
+			"description": "Сенсорна панель замість кнопок: температура й таймер на одному екрані.",
+			"category": "parts",
+			"images": [
+				"part-tablet"
+			],
+			"price": 7990,
+			"added": "2026-12-20"
+		},
+		{
+			"sku": "ACC-COVER",
+			"slug": "chokhol-dlia-hrylia",
+			"name": "Чохол для гриля",
+			"description": "Щільний чохол, що захищає гриль від дощу й пилу.",
+			"category": "accessories",
+			"images": [
+				"acc-cover"
+			],
+			"price": 2890,
+			"sale_price": 2390,
+			"featured": true,
+			"added": "2026-09-12"
+		},
+		{
+			"sku": "ACC-BRUSH",
+			"slug": "shchitka-dlia-chyshchennia",
+			"name": "Щітка для чищення",
+			"description": "Щітка з деревʼяною ручкою для решіток.",
+			"category": "accessories",
+			"images": [
+				"acc-brush"
+			],
+			"price": 790,
+			"added": "2026-09-15"
+		},
+		{
+			"sku": "ACC-TONGS",
+			"slug": "shchyptsi",
+			"name": "Щипці",
+			"description": "Довгі щипці з термостійкими ручками.",
+			"category": "accessories",
+			"images": [
+				"acc-tongs"
+			],
+			"price": 990,
+			"sale_price": 790,
+			"added": "2026-09-18"
+		},
+		{
+			"sku": "ACC-SPATULA",
+			"slug": "lopatka",
+			"name": "Лопатка",
+			"description": "Сталева лопатка з деревʼяною ручкою.",
+			"category": "accessories",
+			"images": [
+				"acc-spatula"
+			],
+			"price": 890,
+			"added": "2026-09-20"
+		},
+		{
+			"sku": "ACC-GLOVES",
+			"slug": "termostiiki-rukavytsi",
+			"name": "Термостійкі рукавиці",
+			"description": "Пара рукавиць для роботи біля вогню.",
+			"category": "accessories",
+			"images": [
+				"acc-gloves"
+			],
+			"price": 1390,
+			"added": "2026-10-20"
+		},
+		{
+			"sku": "ACC-STONE",
+			"slug": "kamin-dlia-pitsy",
+			"name": "Камінь для піци",
+			"description": "Круглий камінь із ручками для піци та хліба.",
+			"category": "accessories",
+			"images": [
+				"acc-stone"
+			],
+			"price": 2490,
+			"added": "2026-12-05"
+		},
+		{
+			"sku": "ACC-PROBE",
+			"slug": "termoshchup-dlia-miasa",
+			"name": "Термощуп для мʼяса",
+			"description": "Цифровий термометр зі щупом на дроті.",
+			"category": "accessories",
+			"images": [
+				"acc-probe"
+			],
+			"price": 1890,
+			"featured": true,
+			"added": "2026-11-18"
+		},
+		{
+			"sku": "ACC-SKEWERS",
+			"slug": "nabir-shampuriv",
+			"name": "Набір шампурів, 4 шт.",
+			"description": "Сталеві шампури з кільцями.",
+			"category": "accessories",
+			"images": [
+				"acc-skewers"
+			],
+			"price": 1190,
+			"added": "2026-10-25"
+		},
+		{
+			"sku": "ACC-GRATE",
+			"slug": "chavunna-reshitka",
+			"name": "Чавунна решітка",
+			"description": "Важка решітка, що добре тримає жар.",
+			"category": "accessories",
+			"images": [
+				"acc-grate"
+			],
+			"price": 3690,
+			"added": "2026-11-02"
+		},
+		{
+			"sku": "ACC-BASKET",
+			"slug": "koshyk-dlia-ovochiv",
+			"name": "Кошик для овочів",
+			"description": "Перфорований кошик для овочів і дрібних шматочків.",
+			"category": "accessories",
+			"images": [
+				"acc-basket"
+			],
+			"price": 1290,
+			"added": "2026-11-28"
+		}
+	]
+}

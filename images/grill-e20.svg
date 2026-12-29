@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="872" rx="230" ry="22" fill="#dcd8d0"/>
+	<ellipse cx="500" cy="840" rx="170" ry="26" fill="#2d3338"/>
+	<rect x="482" y="600" width="36" height="240" fill="url(#steel)"/>
+	<path d="M800 545 C 880 545 910 640 870 730 S 810 850 905 862" fill="none" stroke="#23272b" stroke-width="9" stroke-linecap="round"/>
+	<rect x="896" y="848" width="44" height="28" rx="6" fill="#23272b"/>
+	<path d="M280 520 A220 110 0 0 0 720 520 Z" fill="#2d3338"/>
+	<path d="M270 512 A230 180 0 0 1 730 512 Z" fill="url(#red)"/>
+	<path d="M312 468 A190 150 0 0 1 430 362" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round"/>
+	<rect x="258" y="504" width="484" height="18" rx="9" fill="#15181b"/>
+	<rect x="446" y="428" width="12" height="30" fill="#9aa3aa"/>
+	<rect x="542" y="428" width="12" height="30" fill="#9aa3aa"/>
+	<rect x="425" y="412" width="150" height="20" rx="10" fill="#15181b"/>
+	<rect x="700" y="500" width="100" height="88" rx="12" fill="#3d454b"/>
+	<circle cx="750" cy="544" r="26" fill="#23272b"/>
+	<circle cx="750" cy="544" r="19" fill="url(#steel)"/>
+	<rect x="747" y="526" width="6" height="19" rx="3" fill="#c8472b"/>
+</svg>

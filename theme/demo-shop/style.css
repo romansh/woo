@@ -1,0 +1,268 @@
+/*
+Theme Name:   Demo Shop
+Description:  A warm look for a small grill shop. Child theme of Storefront.
+Template:     storefront
+Version:      0.1.0
+Requires PHP: 8.1
+License:      GPL-2.0-or-later
+Text Domain:  demo-shop
+*/
+
+/*
+ * Colors are set in functions.php: Storefront builds its own CSS from them.
+ * This file sets shapes, spacing and the layout of our own blocks.
+ */
+
+:root {
+	--demo-ink: #23272b;
+	--demo-accent: #c8472b;
+	--demo-line: #e6dfd2;
+	--demo-radius: 14px;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4 {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+/* Buttons and form fields */
+
+button,
+input[type="button"],
+input[type="submit"],
+.button,
+.added_to_cart,
+.hentry .entry-content .wp-block-button .wp-block-button__link {
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+textarea,
+.input-text {
+	background-color: #fff;
+	border: 1px solid var(--demo-line);
+	border-radius: 10px;
+	box-shadow: none;
+}
+
+/* Header */
+
+.site-header {
+	border-bottom: 1px solid var(--demo-line);
+}
+
+.site-branding .site-title a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+}
+
+.site-branding .site-title a::before {
+	content: "";
+	width: 0.9em;
+	height: 1.1em;
+	background: url(assets/flame.svg) center / contain no-repeat;
+}
+
+.main-navigation ul.menu > li > a {
+	font-weight: 600;
+}
+
+/* Homepage banner */
+
+.demo-shop-hero {
+	display: grid;
+	gap: 1.5em;
+	align-items: center;
+	margin-bottom: 3em;
+	padding: 1.5em;
+	border-radius: 24px;
+	background: linear-gradient(120deg, #f6e7d2, #f4d5bd);
+	text-align: center;
+}
+
+.demo-shop-hero h1 {
+	margin-bottom: 0.4em;
+	font-size: 2em;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.demo-shop-hero p {
+	font-size: 1.15em;
+}
+
+.demo-shop-hero img {
+	width: 100%;
+	max-width: 420px;
+	margin: 0 auto;
+}
+
+/* Homepage sections */
+
+.storefront-product-section {
+	margin-bottom: 3em;
+}
+
+.storefront-product-section .section-title {
+	margin-bottom: 1em;
+	font-size: 1.7em;
+}
+
+/*
+ * Product cards. Storefront lays products out with floats and very specific
+ * selectors, so the three properties that switch to a grid need !important.
+ */
+
+.site-main ul.products {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1em;
+	margin-bottom: 2em;
+}
+
+.site-main ul.products::before,
+.site-main ul.products::after {
+	display: none;
+}
+
+.site-main ul.products li.product {
+	display: flex;
+	flex-direction: column;
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0.8em;
+	border: 1px solid var(--demo-line);
+	border-radius: var(--demo-radius);
+	background: #fff;
+	transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.site-main ul.products li.product:hover {
+	box-shadow: 0 10px 24px rgba(35, 39, 43, 0.1);
+	transform: translateY(-2px);
+}
+
+/* The link grows, so the button stays at the bottom of every card. */
+.site-main ul.products li.product > a:first-child {
+	display: block;
+	flex: 1;
+}
+
+.site-main ul.products li.product img {
+	margin-bottom: 0.8em;
+	border-radius: 10px;
+}
+
+.site-main ul.products li.product .woocommerce-loop-product__title,
+.site-main ul.products li.product .woocommerce-loop-category__title {
+	font-size: 1em;
+	font-weight: 600;
+}
+
+.site-main ul.products li.product .woocommerce-loop-category__title {
+	font-size: 1.15em;
+}
+
+.site-main ul.products li.product .price {
+	color: var(--demo-ink);
+	font-size: 1em;
+	font-weight: 600;
+}
+
+/* The thousands separator may be a space: "2 390,00" must not wrap. */
+.woocommerce-Price-amount {
+	white-space: nowrap;
+}
+
+.site-main ul.products li.product .price del {
+	font-weight: 400;
+	opacity: 0.55;
+}
+
+.site-main ul.products li.product .price ins {
+	color: var(--demo-accent);
+}
+
+.site-main ul.products li.product .button {
+	margin: 0;
+	padding-right: 0.8em;
+	padding-left: 0.8em;
+	font-size: 0.875em;
+}
+
+.onsale {
+	border: 0;
+	border-radius: 999px;
+	background: var(--demo-accent);
+	color: #fff;
+}
+
+.site-main ul.products li.product .onsale {
+	position: absolute;
+	top: 1.2em;
+	left: 1.2em;
+	margin: 0;
+}
+
+/* Product page */
+
+.single-product div.product .woocommerce-product-gallery img {
+	border-radius: var(--demo-radius);
+}
+
+.single-product div.product p.price {
+	color: var(--demo-ink);
+	font-weight: 600;
+}
+
+/* Footer */
+
+.site-footer {
+	padding-top: 2em;
+}
+
+@media (min-width: 768px) {
+	.demo-shop-hero {
+		grid-template-columns: 1.1fr 1fr;
+		padding: 2.5em 3em;
+		text-align: left;
+	}
+
+	.demo-shop-hero h1 {
+		font-size: 2.8em;
+	}
+
+	.site-main ul.products {
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 1.5em;
+	}
+
+	.storefront-product-categories ul.products {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	/* Storefront leaves too much empty space under breadcrumbs and page titles. */
+	.storefront-breadcrumb {
+		margin-bottom: 0.5em;
+	}
+
+	.storefront-full-width-content.woocommerce-cart .entry-header,
+	.storefront-full-width-content.woocommerce-checkout .entry-header,
+	.storefront-full-width-content.woocommerce-account .entry-header,
+	.storefront-full-width-content .woocommerce-products-header {
+		padding-bottom: 1.5em;
+	}
+}

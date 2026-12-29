@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="850" rx="280" ry="22" fill="#dcd8d0"/>
+	<g transform="rotate(-40 500 500)">
+	<rect x="130" y="468" width="340" height="64" rx="32" fill="url(#wood)"/>
+	<circle cx="250" cy="500" r="9" fill="#8a633c"/>
+	<circle cx="350" cy="500" r="9" fill="#8a633c"/>
+	<rect x="455" y="484" width="150" height="32" fill="#9aa3aa"/>
+	<path d="M590 410 H830 Q860 410 860 440 V560 Q860 590 830 590 H590 Q565 500 590 410 Z" fill="url(#steel)"/>
+	<rect x="650" y="450" width="22" height="100" rx="11" fill="#f4f2ee"/>
+	<rect x="715" y="450" width="22" height="100" rx="11" fill="#f4f2ee"/>
+	<rect x="780" y="450" width="22" height="100" rx="11" fill="#f4f2ee"/>
+	</g>
+</svg>

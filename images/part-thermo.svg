@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="830" rx="240" ry="22" fill="#dcd8d0"/>
+	<circle cx="500" cy="480" r="300" fill="url(#steel)"/>
+	<circle cx="500" cy="480" r="262" fill="#fff"/>
+	<path d="M355 625 A205 205 0 0 1 355 335" fill="none" stroke="#8fc7e0" stroke-width="30"/>
+	<path d="M355 335 A205 205 0 0 1 645 335" fill="none" stroke="#f08a3c" stroke-width="30"/>
+	<path d="M645 335 A205 205 0 0 1 645 625" fill="none" stroke="#c8472b" stroke-width="30"/>
+	<path d="M395 585 L378 602" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M357 518 L334 525" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M357 442 L334 435" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M395 375 L378 358" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M462 337 L455 314" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M538 337 L545 314" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M605 375 L622 358" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M643 442 L666 435" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M643 518 L666 525" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M605 585 L622 602" stroke="#4a5259" stroke-width="8" stroke-linecap="round"/>
+	<path d="M500 480 L630 371" stroke="#c8472b" stroke-width="14" stroke-linecap="round"/>
+	<circle cx="500" cy="480" r="26" fill="#23272b"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="690" rx="300" ry="22" fill="#dcd8d0"/>
+	<path d="M300 468 V640 L450 468 Z M700 468 V640 L550 468 Z" fill="#8d969d"/>
+	<path d="M235 350 H765 L820 420 H180 Z" fill="#dfe4e8"/>
+	<rect x="180" y="420" width="640" height="48" rx="10" fill="url(#steel)"/>
+	<path d="M225 468 v40 a16 16 0 0 0 32 0" fill="none" stroke="#23272b" stroke-width="9" stroke-linecap="round"/>
+	<path d="M484 468 v40 a16 16 0 0 0 32 0" fill="none" stroke="#23272b" stroke-width="9" stroke-linecap="round"/>
+	<path d="M743 468 v40 a16 16 0 0 0 32 0" fill="none" stroke="#23272b" stroke-width="9" stroke-linecap="round"/>
+</svg>

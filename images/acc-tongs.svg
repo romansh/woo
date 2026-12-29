@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="500" cy="850" rx="280" ry="22" fill="#dcd8d0"/>
+	<g transform="rotate(-30 500 500)">
+	<path d="M210 500 Q500 370 800 425" fill="none" stroke="#b4bcc3" stroke-width="34" stroke-linecap="round"/>
+	<path d="M210 500 Q500 630 800 575" fill="none" stroke="#b4bcc3" stroke-width="34" stroke-linecap="round"/>
+	<ellipse cx="815" cy="423" rx="44" ry="30" fill="#9aa3aa"/>
+	<ellipse cx="815" cy="577" rx="44" ry="30" fill="#9aa3aa"/>
+	<path d="M210 500 Q311 455 414 432" fill="none" stroke="#c8472b" stroke-width="44" stroke-linecap="round"/>
+	<path d="M210 500 Q311 545 414 568" fill="none" stroke="#c8472b" stroke-width="44" stroke-linecap="round"/>
+	<circle cx="210" cy="500" r="46" fill="#23272b"/>
+	<circle cx="210" cy="500" r="14" fill="#9aa3aa"/>
+	</g>
+</svg>

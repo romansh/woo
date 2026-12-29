@@ -14,7 +14,7 @@
 class Shared_Specs_Catalog {
 
 	/**
-	 * Fields every product must have in the catalog.
+	 * Number fields the plugin knows. A product may have only some of them.
 	 */
 	private const FIELDS = array( 'grates', 'volume_l', 'power_kw', 'max_temp_c' );
 
@@ -49,8 +49,11 @@ class Shared_Specs_Catalog {
 	/**
 	 * Returns the specs of one product.
 	 *
+	 * A product may have only some of the fields or none at all: an accessory
+	 * has no grates. It is still listed in the catalog, with an empty entry.
+	 *
 	 * @param string $sku Product SKU.
-	 * @return array Numbers keyed by field name, in metric units.
+	 * @return array Numbers in metric units and the 'tablet' flag, keyed by field name. May be empty.
 	 * @throws RuntimeException If the catalog or the product data cannot be used.
 	 */
 	public function get_specs( string $sku ): array {
@@ -60,16 +63,34 @@ class Shared_Specs_Catalog {
 			throw new RuntimeException( 'SKU is not in the catalog.' );
 		}
 
+		if ( ! is_array( $products[ $sku ] ) ) {
+			throw new RuntimeException( 'Product entry is not an object.' );
+		}
+
 		$specs = array();
 
 		foreach ( self::FIELDS as $field ) {
-			$value = $products[ $sku ][ $field ] ?? null;
+			if ( ! array_key_exists( $field, $products[ $sku ] ) ) {
+				continue;
+			}
+
+			$value = $products[ $sku ][ $field ];
 
 			if ( ! is_int( $value ) && ! is_float( $value ) ) {
-				throw new RuntimeException( 'Product specs are incomplete or not numeric.' );
+				// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The name comes from the FIELDS constant, and the message goes to the log.
+				throw new RuntimeException( sprintf( 'Spec "%s" is not a number.', $field ) );
 			}
 
 			$specs[ $field ] = $value;
+		}
+
+		// Whether the model exists with a tablet. Its price is set in each shop.
+		if ( array_key_exists( 'tablet', $products[ $sku ] ) ) {
+			if ( ! is_bool( $products[ $sku ]['tablet'] ) ) {
+				throw new RuntimeException( 'Spec "tablet" is not true or false.' );
+			}
+
+			$specs['tablet'] = $products[ $sku ]['tablet'];
 		}
 
 		return $specs;

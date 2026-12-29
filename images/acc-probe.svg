@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+	<defs>
+		<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5259"/><stop offset="1" stop-color="#23282c"/></linearGradient>
+		<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf0"/><stop offset="1" stop-color="#b4bcc3"/></linearGradient>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d65a3d"/><stop offset="1" stop-color="#9c3520"/></linearGradient>
+		<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3a676"/><stop offset="1" stop-color="#a87a4b"/></linearGradient>
+		<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8790"/><stop offset="1" stop-color="#4f585f"/></linearGradient>
+	</defs>
+	<rect width="1000" height="1000" fill="#f4f2ee"/>
+	<ellipse cx="340" cy="716" rx="220" ry="22" fill="#dcd8d0"/>
+	<path d="M500 500 C 640 500 580 250 720 270 S 800 400 770 470" fill="none" stroke="#23272b" stroke-width="9" stroke-linecap="round"/>
+	<path d="M770 470 L860 800" stroke="#b4bcc3" stroke-width="16" stroke-linecap="round"/>
+	<path d="M762 440 L786 530" stroke="#23272b" stroke-width="34" stroke-linecap="round"/>
+	<rect x="170" y="320" width="340" height="360" rx="44" fill="#2d3338"/>
+	<rect x="206" y="358" width="268" height="150" rx="16" fill="#16364a"/>
+	<rect x="236" y="392" width="44" height="82" rx="8" fill="#8fc7e0"/>
+	<rect x="296" y="392" width="44" height="82" rx="8" fill="#8fc7e0"/>
+	<rect x="356" y="392" width="44" height="82" rx="8" fill="#8fc7e0"/>
+	<circle cx="432" cy="404" r="12" fill="none" stroke="#8fc7e0" stroke-width="7"/>
+	<circle cx="250" cy="600" r="28" fill="#4a5259"/>
+	<circle cx="340" cy="600" r="28" fill="#4a5259"/>
+	<circle cx="430" cy="600" r="28" fill="#c8472b"/>
+</svg>
