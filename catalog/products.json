@@ -1,0 +1,8 @@
+{
+	"GRILL-100": {
+		"grates": 3,
+		"volume_l": 60,
+		"power_kw": 12,
+		"max_temp_c": 300
+	}
+}

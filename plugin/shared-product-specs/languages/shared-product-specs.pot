@@ -1,0 +1,77 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-29T17:42:04+00:00\n"
+"Project-Id-Version: Shared Product Specs 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shared-product-specs\n"
+"X-Domain: shared-product-specs\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: shared-product-specs.php:3
+msgid "Shared Product Specs"
+msgstr ""
+
+#. Description of the plugin
+#: shared-product-specs.php:4
+msgid "Shows product specs from a JSON catalog shared by several WooCommerce shops."
+msgstr ""
+
+#. translators: %s: volume in cubic feet.
+#: includes/display.php:61
+#, php-format
+msgid "%s cu ft"
+msgstr ""
+
+#. translators: %s: power in BTU per hour.
+#: includes/display.php:63
+#, php-format
+msgid "%s BTU/h"
+msgstr ""
+
+#. translators: %s: temperature in degrees Fahrenheit.
+#: includes/display.php:65
+#, php-format
+msgid "%s °F"
+msgstr ""
+
+#. translators: %s: volume in litres.
+#: includes/display.php:68
+#, php-format
+msgid "%s L"
+msgstr ""
+
+#. translators: %s: power in kilowatts.
+#: includes/display.php:70
+#, php-format
+msgid "%s kW"
+msgstr ""
+
+#. translators: %s: temperature in degrees Celsius.
+#: includes/display.php:72
+#, php-format
+msgid "%s °C"
+msgstr ""
+
+#: includes/display.php:77
+msgid "Number of grates"
+msgstr ""
+
+#: includes/display.php:81
+msgid "Volume"
+msgstr ""
+
+#: includes/display.php:85
+msgid "Power"
+msgstr ""
+
+#: includes/display.php:89
+msgid "Maximum temperature"
+msgstr ""
