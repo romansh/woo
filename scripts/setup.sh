@@ -45,11 +45,13 @@ configure_site() {
 	local currency_pos="$5" thousand_sep="$6" decimal_sep="$7" dimension_unit="$8"
 
 	# Storefront is the parent of our theme, so it is installed but not activated.
-	# It goes first: the first WP-CLI command after WooCommerce activation
-	# may stop silently with exit code 0.
 	site_wp "$site" theme install storefront
 	site_wp "$site" plugin install woocommerce --activate
-	site_wp "$site" option get woocommerce_version || true
+
+	# For 30 seconds after installation WooCommerce redirects the first admin
+	# request to its setup wizard. WP-CLI commands such as "plugin activate" count
+	# as admin requests: they would stop silently with exit code 0.
+	site_wp "$site" transient delete _wc_activation_redirect
 
 	# English is built into WordPress: no files to install, WPLANG stays empty.
 	if [ "$locale" = "en_US" ]; then
