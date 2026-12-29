@@ -143,7 +143,7 @@ December 29, 2026, WordPress 7.2, WooCommerce 11.4.2, Storefront 4.6.2, WordPres
 - plugin and theme code against the `WordPress` standard, no remarks;
 - a missing file, broken JSON, an unknown SKU, a value that is not a number and a `tablet` flag that is not `true` or `false`: the page opens without the block and the option, the reason is in the log; a product without specs does not get into the log;
 - `check-cart.sh` on both sites: price with and without the tablet, a forged price from the browser, the photo in the cart, the choice in the order, switching the option off in the catalog;
-- both shops as WordPress.com previews with the catalog from GitHub: specs, the tablet option, price and photo in the cart. Updating the previews by changing the catalog on GitHub has not been tested;
+- both shops as WordPress.com previews with the catalog from GitHub: specs, the tablet option, price and photo in the cart. After the number of grates was changed on GitHub, both previews showed it within 5 minutes, while prices and labels stayed the same;
 - `check-url.sh` on both sites with a local web server instead of GitHub; the script does fail if a broken answer replaces the good copy;
 - the "Total" line in Chrome (on WooCommerce 11.4.1), including several items, and photo switching;
 - the homepage, catalog, category and product pages were viewed in Chrome (also on 11.4.1) at 1100 and 390 px; no errors in the console;
