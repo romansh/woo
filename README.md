@@ -1,5 +1,17 @@
 # Shared Product Specs
 
+## Live demo
+
+- [Ukrainian shop](https://unique-basement-raspberry.wpcomstaging.com/?share=23b4753d08198e681c09077e7496447ab670ea70afce6226466b0a4ec6c76bca)
+- [American shop](https://enchanting-sweets-bird.wpcomstaging.com/?share=53c04ff6ee4f3399cc83b34e07147bdc44806d7be97b9b9e5129c66b05443462)
+- Grill with the tablet option: [Ukrainian shop](https://unique-basement-raspberry.wpcomstaging.com/product/hazovyi-hryl-pryklad-100/?share=23b4753d08198e681c09077e7496447ab670ea70afce6226466b0a4ec6c76bca), [American shop](https://enchanting-sweets-bird.wpcomstaging.com/product/example-100-gas-grill/?share=53c04ff6ee4f3399cc83b34e07147bdc44806d7be97b9b9e5129c66b05443462)
+
+These are temporary previews published with WordPress Studio, so the addresses look unusual. Open each shop with its link above: the `share` key unlocks the catalog, product and cart pages.
+
+On a production site I would update the catalog with cron or a separate process that checks whether the file has changed and downloads it only then.
+
+## About
+
 A demo WooCommerce plugin and two small shops that use it. A Ukrainian and an American shop take product specs from one JSON catalog. Prices, names, sales and translations belong to each shop.
 
 Example, the `GRILL-100` gas grill:
