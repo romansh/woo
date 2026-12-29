@@ -90,8 +90,8 @@ function shared_specs_enqueue_assets(): void {
 		return;
 	}
 
-	wp_enqueue_style( 'shared-specs', plugins_url( 'assets/product.css', __DIR__ ), array(), '0.4.0' );
-	wp_enqueue_script( 'shared-specs-tablet', plugins_url( 'assets/tablet-option.js', __DIR__ ), array(), '0.4.0', array( 'in_footer' => true ) );
+	wp_enqueue_style( 'shared-specs', plugins_url( 'assets/product.css', __DIR__ ), array(), '0.5.0' );
+	wp_enqueue_script( 'shared-specs-tablet', plugins_url( 'assets/tablet-option.js', __DIR__ ), array(), '0.5.0', array( 'in_footer' => true ) );
 }
 
 /**

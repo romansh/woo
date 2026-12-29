@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shared Product Specs
  * Description:       Shows product specs from a JSON catalog shared by several WooCommerce shops.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -17,6 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/includes/class-shared-specs-catalog.php';
+require_once __DIR__ . '/includes/remote.php';
 require_once __DIR__ . '/includes/cache.php';
 require_once __DIR__ . '/includes/units.php';
 require_once __DIR__ . '/includes/display.php';

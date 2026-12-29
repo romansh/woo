@@ -50,7 +50,7 @@ function shared_specs_get_cached( Shared_Specs_Catalog $catalog, string $sku ): 
  */
 function shared_specs_get_for_product( WC_Product $product ): array {
 	$sku  = $product->get_sku();
-	$path = defined( 'SHARED_SPECS_CATALOG_PATH' ) ? SHARED_SPECS_CATALOG_PATH : '';
+	$path = shared_specs_get_catalog_path();
 
 	try {
 		return shared_specs_get_cached( new Shared_Specs_Catalog( $path ), $sku );
