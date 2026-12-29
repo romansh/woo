@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-29T19:51:45+00:00\n"
-"Project-Id-Version: Demo Shop 0.1.0\n"
+"POT-Creation-Date: 2026-12-29T21:59:02+00:00\n"
+"Project-Id-Version: Demo Shop 0.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/demo-shop\n"
 "X-Domain: demo-shop\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -24,34 +24,42 @@ msgstr ""
 msgid "A warm look for a small grill shop. Child theme of Storefront."
 msgstr ""
 
-#: functions.php:77
+#: functions.php:78
 msgid "Grills for long summer evenings"
 msgstr ""
 
-#: functions.php:78
+#: functions.php:79
 msgid "A small fictional shop: grills, spare parts and accessories."
 msgstr ""
 
-#: functions.php:80
+#: functions.php:81
 msgid "View the catalog"
 msgstr ""
 
-#: functions.php:99
+#: functions.php:100
 msgid "Shop by category"
 msgstr ""
 
-#: functions.php:100
+#: functions.php:101
 msgid "New arrivals"
 msgstr ""
 
-#: functions.php:101
+#: functions.php:102
 msgid "Special offers"
 msgstr ""
 
-#: functions.php:102
+#: functions.php:103
 msgid "We recommend"
 msgstr ""
 
-#: functions.php:118
+#: functions.php:122
+msgid "Decrease quantity"
+msgstr ""
+
+#: functions.php:132
+msgid "Increase quantity"
+msgstr ""
+
+#: functions.php:151
 msgid "A demo shop. All products are fictional."
 msgstr ""

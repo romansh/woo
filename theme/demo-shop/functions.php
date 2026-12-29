@@ -113,6 +113,38 @@ add_filter( 'storefront_on_sale_products_args', 'demo_shop_section_title' );
 add_filter( 'storefront_featured_products_args', 'demo_shop_section_title' );
 
 /**
+ * Prints the "−" button before the quantity field.
+ *
+ * Browsers show their own arrows only on hover, so the theme has visible buttons.
+ */
+function demo_shop_minus_button(): void {
+	?>
+	<button type="button" class="demo-shop-quantity-button" value="minus" aria-label="<?php esc_attr_e( 'Decrease quantity', 'demo-shop' ); ?>">−</button>
+	<?php
+}
+add_action( 'woocommerce_before_quantity_input_field', 'demo_shop_minus_button' );
+
+/**
+ * Prints the "+" button after the quantity field.
+ */
+function demo_shop_plus_button(): void {
+	?>
+	<button type="button" class="demo-shop-quantity-button" value="plus" aria-label="<?php esc_attr_e( 'Increase quantity', 'demo-shop' ); ?>">+</button>
+	<?php
+}
+add_action( 'woocommerce_after_quantity_input_field', 'demo_shop_plus_button' );
+
+/**
+ * Loads the script for the quantity buttons on the product page.
+ */
+function demo_shop_enqueue_scripts(): void {
+	if ( is_product() ) {
+		wp_enqueue_script( 'demo-shop-quantity', get_stylesheet_directory_uri() . '/assets/quantity.js', array(), '0.1.2', array( 'in_footer' => true ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'demo_shop_enqueue_scripts' );
+
+/**
  * Replaces the copyright line in the footer.
  */
 function demo_shop_footer_text(): string {
